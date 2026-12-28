@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: go.sum coincide con sum.golang.org
+        run: |
+          rm go.sum
+          go mod tidy
+          git diff --exit-code go.mod go.sum
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Responde y escribe en el volumen
+        run: |
+          curl -sf --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8080/healthz
+          curl -sf -X POST -H 'Origin: http://localhost:8080' http://localhost:8080/api/login/begin | grep -q challenge
+      - if: failure()
+        run: docker compose logs
