@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passgate</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/icon.svg" alt="" width="28" height="28">
+      <strong>Passgate</strong>
+      <span id="who" hidden><b id="username"></b><button id="logout" class="link">Salir</button></span>
+    </header>
+
+    <p id="message" role="status" hidden></p>
+
+    <section id="enter" hidden>
+      <h1>Entra sin contraseña</h1>
+      <p class="lead">Tu huella, tu rostro o el PIN del dispositivo. Nada de eso sale de él.</p>
+      <button id="login" class="primary">Entrar con una passkey</button>
+
+      <form id="register">
+        <h2>¿Primera vez?</h2>
+        <label>Usuario
+          <input name="username" autocomplete="username webauthn" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" required>
+        </label>
+        <button>Crear cuenta</button>
+      </form>
+
+      <details>
+        <summary>Perdí mi dispositivo</summary>
+        <form id="recover">
+          <p>Un código de recuperación te deja registrar una passkey nueva. Cierra tus demás sesiones.</p>
+          <label>Usuario
+            <input name="username" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label>Código
+            <input name="code" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-IJKL-MNOP" required>
+          </label>
+          <button>Usar el código</button>
+        </form>
+      </details>
+    </section>
+
+    <section id="codes" hidden>
+      <h1>Guarda estos códigos</h1>
+      <p class="lead">Son la única forma de volver a entrar si pierdes todas tus passkeys. Cada uno sirve una vez y no se vuelven a mostrar.</p>
+      <ol id="code-list" class="mono"></ol>
+      <div class="actions">
+        <button id="copy">Copiar</button>
+        <button id="codes-done" class="primary">Ya los guardé</button>
+      </div>
+    </section>
+
+    <section id="account" hidden>
+      <div class="head"><h2>Passkeys</h2><button id="add">Agregar</button></div>
+      <ul id="passkeys"></ul>
+
+      <div class="head"><h2>Códigos de recuperación</h2><button id="new-codes">Generar nuevos</button></div>
+      <p id="codes-left"></p>
+
+      <div class="head"><h2>Sesiones</h2><button id="revoke">Cerrar las demás</button></div>
+      <ul id="sessions"></ul>
+
+      <div class="head"><h2>Actividad</h2></div>
+      <ul id="events"></ul>
+    </section>
+  </main>
+  <noscript>Passgate necesita JavaScript: las passkeys solo se pueden usar desde él.</noscript>
+</body>
+</html>
